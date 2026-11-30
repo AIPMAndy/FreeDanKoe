@@ -5,7 +5,9 @@
 **v0.2.0 · 2026-11-30 · AI 酋长 Andy 发起**  
 不是官方授权项目；不复刻付费课程，不提供收益承诺。公开来源与项目原创方案明确区分。
 
-[在线工作台（部署后可用）](index.html) · [研究报告](docs/RESEARCH.md) · [实战手册](docs/PLAYBOOK.md) · [经营实验](docs/EXPERIMENTS.md) · [AI 工作流](docs/AI.md) · [证据台账](docs/SOURCES.md) · [星觉科技](https://metaver.vip/)
+[工作台源码（下载后本地打开）](index.html) · [研究报告](docs/RESEARCH.md) · [实战手册](docs/PLAYBOOK.md) · [经营实验](docs/EXPERIMENTS.md) · [AI 工作流](docs/AI.md) · [证据台账](docs/SOURCES.md) · [星觉科技](https://metaver.vip/)
+
+**English:** Independent, non-affiliated research on Dan Koe’s public ideas, with local-first positioning, service-capacity simulation and business experiment tools. No income guarantees.
 
 ## 为什么 FreeDanKoe
 
@@ -20,6 +22,17 @@
 3. 依据实验手册验证需求，再写出最小报价与内容母题。
 4. 用收入模拟器找到增长瓶颈；执行 90 天路线，记录失败与结果。
 5. 读来源、核验事实、贡献修订。不要搬运课程或复制作者文风冒充本人。
+
+如需从命令行获取仓库并运行自动化检查（Node.js 22 与 Python 3）：
+
+```sh
+git clone https://github.com/AIPMAndy/FreeDanKoe.git
+cd FreeDanKoe
+node --test tests/*.test.cjs
+python3 -m http.server 8000
+```
+
+打开 `http://localhost:8000`。浏览器视觉及端到端交互仍需验证；远端 Pages 尚未启用（2026-11-30 仓库元数据核验），不把源码链接当作在线体验。参见 [部署与验收说明](DEPLOY.md)。
 
 ## 项目结构
 
@@ -37,7 +50,7 @@
 ## 关键选择
 
 - 使用 MIT 许可原创代码；原创文档使用 CC BY 4.0。第三方文章、课程、书籍、商标与头像不随本项目重新授权。
-- 不放私人联系方式，仅保留项目发起方已公开品牌入口 https://metaver.vip/ 。
+- 项目发起方公开联系入口：AI 酋长 Andy，微信 `AIPMAndy` · [个人官网](https://metaver.vip/) · [公司官网](https://www.a6no1.cn/) · [咨询与服务](https://metaver.vip/services)。不公开其他私人联系方式。
 - 数据与结果可导出；不收集用户数据、不植入分析脚本。无自动对外发布、抓取、营销或收款功能。
 - 源码可部署为 GitHub Pages（Settings → Pages → Deploy from a branch → main / root），本地也能使用。
 
