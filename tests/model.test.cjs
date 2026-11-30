@@ -1,0 +1,8 @@
+const test=require('node:test'),assert=require('node:assert/strict'),{scenario,positioning,exportCsv}=require('../tools/model.js');
+test('baseline example including self product direct cost',()=>{let m=scenario();assert.equal(m.orders,10);assert.equal(m.selfOrders,20);assert.equal(m.revenue,41980);assert.equal(m.contribution,34880);assert.equal(m.utilization,100)});
+test('capacity cap and zero capacity',()=>{assert.equal(scenario({capacity:30}).orders,5);assert.equal(scenario({capacity:0}).orders,0);assert.equal(scenario({capacity:0}).utilization,0)});
+test('invalid numeric and bounded percentage',()=>{let m=scenario({qualified:999,close:-10,hours:0});assert.equal(m.p.qualified,100);assert.equal(m.p.close,0);assert.equal(m.p.hours,.1);assert.equal(m.orders,0);assert.ok(Number.isFinite(m.contribution));assert.equal(scenario({price:'bad'}).p.price,4000)});
+test('zero unit prices and no demand',()=>{let m=scenario({price:0,product:0,leads:0,visitors:0});assert.equal(m.targetServiceOrders,null);assert.equal(m.targetSelfOrders,null);assert.equal(m.revenue,0);assert.equal(m.contribution,-2000)});
+test('fractional capacity and integer orders',()=>{let m=scenario({capacity:.3,hours:.1,leads:100,qualified:100,close:100});assert.equal(m.capacity,3);assert.equal(m.orders,3)});
+test('score bounded and weakest identified',()=>{assert.deepEqual(positioning([6,2,-1,3,4]),{scores:[5,2,0,3,4],total:14,weakest:2})});
+test('csv quotes and formula injection mitigation',()=>{const c=exportCsv([{date:'2026-11-30',hypothesis:'=1+1',metric:'a,b',result:'a"b',decision:'继续'}]);assert.ok(c.includes('"\'=1+1"'));assert.ok(c.includes('"a,b"'));assert.ok(c.includes('"a""b"'))});

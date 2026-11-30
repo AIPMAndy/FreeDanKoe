@@ -1,25 +1,25 @@
-# 独立仓库发布（维护者操作）
+# 独立仓库发布与维护
 
-目标：`AIPMAndy/FreeDanKoe`，public，默认分支 `main`。当前发行包是完整的独立源码，不代表该 GitHub 仓库已存在。不要将现有 AIPMAndy/AIPMAndy 的整个仓库或私有仓库发布为本项目。
+独立公开仓库：[AIPMAndy/FreeDanKoe](https://github.com/AIPMAndy/FreeDanKoe)，默认分支 main。站点部署与仓库开源是两个独立步骤。
 
-## Mac / Codex CLI
-
-在解压后的 FreeDanKoe 目录内，确保已安装 GitHub CLI，登录正确账户（`gh auth status`，如果尚未登录，运行 `gh auth login`），确认所有文件可以公开。然后执行：
+## 本地使用
 
 ```bash
+git clone https://github.com/AIPMAndy/FreeDanKoe.git
+cd FreeDanKoe
 node --test tests/*.test.cjs
-git init -b main
-git add .
-git commit -m "Release FreeDanKoe v0.2.0"
-gh repo create AIPMAndy/FreeDanKoe --public --description "Independent open research on Dan Koe, personal brand, one-person business and AI workflows" --source=. --remote=origin --push
+python3 -m http.server 8000
 ```
 
-若目标仓库已存在，不运行创建命令，也不要强制推送；先检查该仓库的内容与分支。新建成功后在 GitHub 页面确认公开状态、main 分支、README 与 LICENSE。验证默认分支包含完整源码，而非只有 ZIP。
+在浏览器打开 http://localhost:8000，也可直接双击 index.html。无需 API、账号或后端。维护时先拉取最新分支，修改后运行测试，再提交；禁止未经核验的强制推送。
 
-在仓库 Settings → Pages → Build and deployment → Deploy from a branch → main / root 保存配置。等待官方 Pages 部署成功后，从 Settings → Pages 获取真实站点链接。未确认之前不要传播预期地址作为已上线站点。检查桌面/移动端、表单、计算器、数据保存及 CSV/JSON 导出。GitHub Actions 会执行 Node 测试。
+## GitHub Pages
 
-## 当前验收范围
+仓库 Settings → Pages → Build and deployment → Deploy from a branch → main / root，保存配置。从 Settings → Pages 获取实际站点 URL，并确认部署成功后再公开分享。检查桌面/移动端布局、定位评分、收入模拟、行动清单、实验记录保存及 CSV/JSON 导出。
 
-- Node 测试 10 项通过（计算、边界、CSV 注入防护、链接、文档结构）。
-- 当前执行环境浏览器禁止访问 file URL 与 localhost，未完成页面渲染及端到端交互测试。发布前应在实际浏览器完成。
-- 文档列出公开资料的所见范围；未逐章阅读书籍、未访问付费产品、未审计作者业绩。
+## 验收范围
+
+- 本地 Node 测试 10 项通过（计算、边界、CSV 注入防护、链接、文档结构）。
+- 浏览器视觉及端到端交互测试尚未完成；GitHub Actions 和 Pages 的远端状态须独立确认。
+- 研究来源仅限公开可见内容，未获取付费产品、未审计作者业绩。
+- 不得将客户信息、密钥或未经授权的材料提交到公开仓库。
